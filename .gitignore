@@ -1,0 +1,6 @@
+.DS_Store
+.venv/
+VisDrone2019-MOT-train/
+VisDrone2019-MOT-val/
+VisDrone2019-MOT-test-dev/
+VisDrone2019-MOT-test-challenge/
