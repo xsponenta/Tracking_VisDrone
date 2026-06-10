@@ -1,0 +1,64 @@
+# =============================================================================
+# Tracking_VisDrone — requirements
+# Covers:
+#   - track.ipynb          (Task 1 baseline + Task 2 appearance-aware ByteTrack)
+#   - metric_finetune.ipynb (Task 3 supervised metric learning)
+#
+# -----------------------------------------------------------------------------
+# IMPORTANT: two packages need a manual install step BEFORE `-r requirements.txt`
+# because their build scripts import torch at setup time.
+#
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install --upgrade pip setuptools wheel
+#   pip install "numpy<2" cython
+#
+#   # torch first — GPU (cu121) build shown; replace with cu118 or CPU as needed:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#
+#   # Then the two git packages that require torch at build time:
+#   pip install --no-build-isolation cython_bbox
+#   pip install --no-build-isolation git+https://github.com/ifzhang/ByteTrack.git
+#
+#   # Finally everything below:
+#   pip install -r requirements.txt
+# =============================================================================
+
+# --- Core scientific / DL stack ------------------------------------------------
+numpy<2.0
+pandas
+scipy
+Pillow
+opencv-python
+tqdm
+loguru
+matplotlib
+
+# torch / torchvision are installed manually (see header) so pip picks up the
+# right CUDA build. Listed here so they still get version-pinned if reinstalled.
+torch>=2.1.0
+torchvision>=0.16.0
+
+# --- Detection (YOLOv8 via Ultralytics) ---------------------------------------
+ultralytics>=8.1.0
+
+# --- Tracking (ByteTrack + deps) ----------------------------------------------
+# NOTE: `cython_bbox` and ByteTrack itself are installed manually (see header);
+# they need torch at build time and `--no-build-isolation`.
+lap
+thop
+
+# --- MOT evaluation -----------------------------------------------------------
+motmetrics>=1.4.0
+git+https://github.com/JonathonLuiten/TrackEval.git
+
+# --- Supervised metric learning (Task 3) --------------------------------------
+pytorch-metric-learning>=2.4.0
+
+# --- Notebook runtime ---------------------------------------------------------
+jupyter
+ipykernel
+ipywidgets
+
+# --- Dataset download utility (Google Drive) ----------------------------------
+# Pin to 5.2.0 — 6.x dropped --fuzzy and handles Drive's virus-scan page worse.
+gdown==5.2.0

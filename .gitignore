@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.venv/
+venv/
+env/
+.env
+.ipynb_checkpoints/
+
+# Jupyter / local tooling
+.jupyter/
+.vscode/
+.idea/
+.DS_Store
+
+# Datasets
+VisDrone2019-MOT-train/
+VisDrone2019-MOT-val/
+VisDrone2019-MOT-test-dev/
+VisDrone2019-MOT-test-challenge/
+datasets/
+data/
+
+# Model checkpoints and generated artifacts
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+runs/
+outputs/
+checkpoints/
+weights/
+reid_crops/
+
+# Evaluation outputs
+TrackEval/data/
+trackeval_results/
+*.log
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
